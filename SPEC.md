@@ -1,10 +1,10 @@
-# Agent Blueprint — Product Spec (release 2)
+# Agent Builder — Product Spec (release 2)
 
 Release 2, 11 December 2026. It replaces the release 1 spec (three stages: Assess, Define, Build), which is still in git history.
 
 ## Overview
 
-Agent Blueprint turns plain answers into a specification that a coding tool (Claude Code, Codex or Grok Build) can build an AI agent from.
+Agent Builder turns plain answers into a specification that a coding tool (Claude Code, Codex or Grok Build) can build an AI agent from.
 
 It is **input → choices → output**:
 - The user answers one question per screen.

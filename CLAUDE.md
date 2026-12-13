@@ -1,6 +1,6 @@
-# Agent Blueprint
+# Agent Builder
 
-Agent Blueprint is a single-page static web app.
+Agent Builder is a single-page static web app.
 
 The full specification is in SPEC.md.
 

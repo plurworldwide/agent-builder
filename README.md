@@ -1,8 +1,8 @@
-# Agent Blueprint
+# Agent Builder
 
-**Live app: https://agent-blueprint-weld.vercel.app**
+**Live app: https://agent-builder-app.vercel.app**
 
-Agent Blueprint helps people who aren't AI specialists design an AI agent and get it built. You answer short questions, one per screen. The app writes a complete specification and tells you exactly what to paste into Claude Code, Codex or Grok Build, which then build the agent.
+Agent Builder helps people who aren't AI specialists design an AI agent and get it built. You answer short questions, one per screen. The app writes a complete specification and tells you exactly what to paste into Claude Code, Codex or Grok Build, which then build the agent.
 
 It is one static `index.html`: plain HTML, CSS and JavaScript, no build step, no backend and no network calls. Your answers stay in your browser.
 
@@ -17,7 +17,7 @@ It is one static `index.html`: plain HTML, CSS and JavaScript, no build step, no
 
 ## The idea
 
-**The spec checks itself.** Agent Blueprint can't watch the build, so every phase in the spec ends with a check the coding tool must run and pass before it moves on. The spec also tells the tool to show you a real result early.
+**The spec checks itself.** Agent Builder can't watch the build, so every phase in the spec ends with a check the coding tool must run and pass before it moves on. The spec also tells the tool to show you a real result early.
 
 **Universal questions.** One question set covers eight kinds of agent: researcher, watcher, service, back-office, personal assistant, chat, data analyst and team of agents.
 
