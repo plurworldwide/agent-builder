@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agent Builder</title>
+<meta name="description" content="Design an AI agent by answering short questions. Get a complete specification and step-by-step instructions to build it with Claude Code.">
 <style>
   :root {
     --bg: #ffffff; --sunk: #f6f6f3; --ink: #1d1d1b; --muted: #5d5d58; --line: #e3e3dd; --line-strong: #c9c9c2;
@@ -85,8 +86,6 @@
   pre.code { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--sunk); border: 1px solid var(--line); border-radius: var(--r);
     padding: 14px; font: .85rem/1.5 ui-monospace, Consolas, monospace; max-height: 22rem; overflow: auto; margin: 8px 0; }
   .choice-box { border: 1px solid var(--line); border-radius: var(--r); padding: 16px; margin-top: 16px; }
-  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
-  .tabs button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: var(--r); }
   .gh { color: var(--muted); display: inline-flex; padding: 6px; border-radius: var(--r); }
   .gh:hover { color: var(--ink); background: var(--sunk); }
@@ -275,10 +274,8 @@ const Q = [
   { id: "risksOther", section: "What could go wrong", kind: "long", title: "Anything else that worries you?", help: "", optional: true },
   { id: "tests", section: "What could go wrong", kind: "long", title: "How should it be tested before you rely on it?", help: "What would convince you it works? For example: 10 practice cases where you already know the right answer." },
 
-  { id: "tool", section: "Building it", kind: "choice", title: "Which coding tool will build it?", help: "You'll get instructions for this tool at the end.",
-    options: [["claude-code", "Claude Code", "Anthropic's coding tool"], ["codex", "Codex", "OpenAI's coding tool"], ["grok-build", "Grok Build", "xAI's coding tool"]] },
   { id: "build", section: "Building it", kind: "choice", title: "How should it be built?", help: "We recommend one based on your answers.",
-    options: [["light", "Light: set up inside your coding tool", "Little code; runs when you ask or on a schedule. Best for personal research, watchers and reports."],
+    options: [["light", "Light: set up inside Claude Code", "Little code; runs when you ask or on a schedule. Best for personal research, watchers and reports."],
       ["app", "Full app: a stand-alone program", "More work. Best for customer-facing, high-volume or money-moving agents."]],
     defaultFor: a => ["research", "watcher", "analyst", "assistant"].includes(a.type) ? "light" : "app" }
 ];
@@ -322,7 +319,7 @@ function renderStart(m) {
   const started = Object.keys(A()).length > 0;
   m.append(el("div", { class: "hero" },
     el("h1", {}, "Design an AI agent you can actually build"),
-    el("p", { class: "lead" }, "Answer a few guided questions about the job, the tools it needs and the decisions it can make. You\u2019ll get a clear plan and step\u2011by\u2011step prompts to use with Claude Code, Codex or Grok Build."),
+    el("p", { class: "lead" }, "Answer short questions about a job you want an AI agent to do. You\u2019ll get a complete specification and step\u2011by\u2011step instructions, and Claude Code builds the agent for you."),
     el("div", { class: "actions" },
       el("button", { type: "button", class: "primary", on: { click: () => go(firstQ()) } }, started ? "Continue where I left off" : "Start"))));
 }
@@ -463,8 +460,6 @@ function renderReview(m) {
 /* ============ The specification ============ */
 const TOOLS = {
   "claude-code": { name: "Claude Code", file: "CLAUDE.md", engine: "the Claude Agent SDK", skill: "a Claude Code skill in .claude/skills/", schedule: "a scheduled task (Claude Code routines or your computer's task scheduler)", plan: "Use plan mode to show me the plan" },
-  "codex": { name: "Codex", file: "AGENTS.md", engine: "the OpenAI Agents SDK", skill: "a Codex skill in .agents/skills/", schedule: "a scheduled task (your computer's task scheduler or a cloud job)", plan: "Show me a plan" },
-  "grok-build": { name: "Grok Build", file: "AGENTS.md", engine: "the xAI SDK with function calling", skill: "a Grok Build skill in .grok/skills/", schedule: "a scheduled task (your computer's task scheduler or a cloud job)", plan: "Use plan mode to show me the plan" }
 };
 const md = s => String(s || "").trim() || "_Not answered yet; ask me._";
 const bullets = arr => arr.length ? arr.map(x => "- " + x).join("\n") : "- _None given; ask me._";
@@ -545,7 +540,7 @@ function buildSpec(a) {
     ? `**Light build:** ${t.skill}, started by ${a.trigger === "schedule" ? t.schedule : "the trigger in section 2"}. It uses ${t.name}'s own sign-in, so no API key is needed. Keep code to the minimum needed for the rules in sections 5–6.`
     : `**Full app:** a small program using ${t.engine}. Actions are tools; approvals and limits are enforced in code (permission settings and checks before each action). It needs an API key from the model provider, which is paid per use: tell me how to get one and how to set it in my terminal, never in a file. The build is not finished until the tests in section 8 have run with the real model.`, "",
     "**Where the AI is used:** use the AI model for the parts that need judgement, such as reading messy or varied text, deciding and writing. Use plain code only for fixed rules, like comparing numbers or enforcing limits. Say in the plan which part is which. A fixed script that only works on the practice data is not acceptable.", "",
-    "**How I will use it:** when it's finished, using the agent must take one simple step: one command, or one sentence I type in my coding tool. Put that step at the top of README.md, in plain words.", "");
+    "**How I will use it:** when it's finished, using the agent must take one simple step: one command, or one sentence I type in Claude Code. Put that step at the top of README.md, in plain words.", "");
   L.push("## 10. Build phases (one at a time)", "Do these in order. After each phase, run its check, fix anything that fails, then tell me in plain words how I can check it myself. Wait for me to say “next”.", "");
   phases.forEach(([title, todo, check], i) => L.push(`### Phase ${i + 1}: ${title}`, todo, "", `**Done when:** ${check}`, ""));
   L.push("## Rules for the builder",
@@ -612,9 +607,6 @@ function renderResult(m) {
     el("div", { class: "bar" }, el("div", { style: "width:100%" }))));
   m.append(el("h1", {}, "Your specification is ready"),
     el("p", { class: "lead" }, `Now ${t.name} builds it. Follow these steps exactly. ${buildTime(a)}`));
-  const tabs = el("div", { class: "tabs", role: "group", "aria-label": "Coding tool" });
-  for (const [id, tt] of Object.entries(TOOLS)) tabs.append(el("button", { type: "button", "aria-pressed": String(a.tool === id), on: { click: () => { a.tool = id; save(); render(); } } }, tt.name));
-  m.append(el("p", { class: "muted small" }, "Instructions for:"), tabs);
 
   m.append(el("h2", {}, "How to build it"),
     el("p", {}, `${t.name} builds one part at a time and checks it before the next, so mistakes are caught early.`),
@@ -622,8 +614,8 @@ function renderResult(m) {
       el("li", {}, el("b", {}, "Make a new, empty folder "), "on your computer for this project. Give it a short name, like ", el("code", {}, (a.name || "my-agent").toLowerCase().replace(/[^a-z0-9]+/g, "-")), "."),
       el("li", {}, el("b", {}, "Save your specification into that folder. "), el("button", { type: "button", class: "primary", on: { click: () => download("SPEC.md", spec) } }, "Download SPEC.md"),
         el("p", { class: "muted small" }, "If your browser saves it to Downloads, move it into the new folder.")),
-      a.build === "app" ? el("li", {}, el("b", {}, "Get an API key. "), "A full app talks to the AI model directly, which is paid per use (usually a few euros a month for small use). The coding tool will tell you where to get the key and how to set it. Never paste the key into a file or a chat.") : null,
-      el("li", {}, el("b", {}, `Open ${t.name} in that folder. `), a.tool === "claude-code" ? "In the Claude desktop app, choose the folder; or open a terminal in the folder and type claude." : `Start ${t.name} with that folder as the project.`),
+      a.build === "app" ? el("li", {}, el("b", {}, "Get an API key. "), "A full app talks to the AI model directly, which is paid per use (usually a few euros a month for small use). Claude Code will tell you where to get the key and how to set it. Never paste the key into a file or a chat.") : null,
+      el("li", {}, el("b", {}, `Open ${t.name} in that folder. `), "In the Claude desktop app, choose the folder; or open a terminal in the folder and type claude."),
       el("li", {}, el("b", {}, "Copy this first message and paste it in. "), copyBtn("Copy the first message", () => kickoff(a)), el("pre", { class: "code" }, kickoff(a))),
       el("li", {}, el("b", {}, "Answer its questions. "), `${t.name} will ask about anything unclear. Short answers are fine.`),
       el("li", {}, el("b", {}, "Read the plan and say OK. "), "If something looks wrong, say what to change."),

@@ -4,13 +4,13 @@ Release 2, 11 December 2026. It replaces the release 1 spec (three stages: Asses
 
 ## Overview
 
-Agent Builder turns plain answers into a specification that a coding tool (Claude Code, Codex or Grok Build) can build an AI agent from.
+Agent Builder turns plain answers into a specification that Claude Code can build an AI agent from. Release 2 supports Claude Code only.
 
 It is **input → choices → output**:
 - The user answers one question per screen.
-- The app writes a complete SPEC.md, a short brief (CLAUDE.md or AGENTS.md), and plain instructions for pasting them into the coding tool.
+- The app writes a complete SPEC.md, a short brief (CLAUDE.md), and plain instructions for pasting them into Claude Code.
 
-The app can't check anything while the agent is being built. Instead, the spec makes the coding tool check itself: every build phase ends with a "Done when" check that the tool must run before moving on.
+The app can't check anything while the agent is being built. Instead, the spec makes Claude Code check itself: every build phase ends with a "Done when" check that the tool must run before moving on.
 
 It is for people outside AI who know their job well but can't write a technical spec.
 
@@ -25,7 +25,7 @@ It is for people outside AI who know their job well but can't write a technical 
 1. **Start screen.** A Start button, and continue where you left off.
 2. **One question per screen.** Each screen has a progress bar showing "Question N of M" and the minutes left (about 40 seconds per question). Back and Next are at the bottom. The browser's Back and Forward buttons also move between screens (`#question-id` in the address).
 3. **Check your answers.** Every answer has a Change link.
-4. **Result.** Instructions for the chosen tool (you can switch between the three), Download SPEC.md, Copy the first message, Change my answers, and Create a new spec.
+4. **Result.** Instructions for Claude Code, Download SPEC.md, Copy the first message, Change my answers, and Create a new spec.
 
 ## Questions
 
@@ -57,8 +57,7 @@ Universal for every kind of agent. Some appear only when an earlier answer makes
 | 28 | What could go wrong (usual risks pre-ticked by kind of agent) | multi | always |
 | 29 | Anything else that worries you | text, optional | always |
 | 30 | How to test it before relying on it | text | always |
-| 31 | Coding tool | choice | always |
-| 32 | Light build (a skill plus a schedule) or full app (an agent SDK) | choice | always |
+| 31 | Light build (a skill plus a schedule) or full app (an agent SDK) | choice | always |
 
 Every question shows one example answer from a single running example, a Customer Email Assistant for an online shop, with a "Use this example" button. Questions the example doesn't use have their own short example.
 
@@ -110,7 +109,7 @@ Rules for the builder close the spec.
 
 ## Result page
 
-- The steps for the chosen tool:
+- The steps for Claude Code:
   1. Make a folder.
   2. Download SPEC.md.
   3. Open the tool in that folder.
@@ -129,13 +128,9 @@ Rules for the builder close the spec.
   - about 1 hour plus the first complete version for an agent that builds one complete result
   - 2–4 hours for a full app
 
-## Tool profiles
+## Claude Code only
 
-| Tool | Brief file | Light build | Full app |
-| --- | --- | --- | --- |
-| Claude Code | CLAUDE.md | a skill in `.claude/skills/` | Claude Agent SDK |
-| Codex | AGENTS.md | a skill in `.agents/skills/` | OpenAI Agents SDK |
-| Grok Build | AGENTS.md | a skill in `.grok/skills/` | xAI SDK with function calling |
+Release 2 builds with Claude Code only: brief file CLAUDE.md; a light build is a skill in `.claude/skills/`; a full app uses the Claude Agent SDK. Codex and Grok Build were removed on 13 December 2026, because only Claude Code builds were ever tested end to end.
 
 ## Acceptance
 
